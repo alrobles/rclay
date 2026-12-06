@@ -131,6 +131,6 @@ pr
 #> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
 #> source(s)   : memory
 #> names       : clay_pc_01, clay_pc_02
-#> min values  :   -2.19954,   -2.08958
-#> max values  :   2.390743,   1.872474
+#> min values  :  -1.811988,  -1.635494
+#> max values  :   1.786574,   1.617581
 ```

@@ -16,6 +16,7 @@ runs natively on CPU, CUDA, or Apple Silicon MPS with **zero Python,
 for nine optical and Synthetic Aperture Radar (`SAR`) platforms:
 
 ``` r
+
 library(rclay)
 
 clay_sensors()
@@ -46,6 +47,7 @@ from central wavelengths (`DOFA`), you can pass any subset or ordering
 of spectral bands without changing model checkpoints:
 
 ``` r
+
 clay_sensor_spec("sentinel-2-l2a", bands = c("blue", "green", "red", "nir"))
 #> $sensor
 #> [1] "sentinel-2-l2a"
@@ -92,6 +94,7 @@ checksum of the official Clay v1.5 `.safetensors` weights inside
 `tools::R_user_dir("rclay", which = "cache")`).
 
 ``` r
+
 enc <- clay_synthetic_encoder()
 
 # Create a synthetic 4-band (RGB + NIR) 32x32 SpatRaster
@@ -133,6 +136,7 @@ at `8 x 8` pixel patch resolution (`(H/8) x (W/8)`), optionally
 projected onto its leading principal components:
 
 ``` r
+
 patch_pcs <- clay_embed_patches(
   r,
   model = enc,
@@ -148,8 +152,8 @@ patch_pcs
 #> coord. ref. : WGS 84 / UTM zone 13N (EPSG:32613)
 #> source(s)   : memory
 #> names       : clay_pc_01, clay_pc_02, clay_pc_03
-#> min values  :  -1.668722,   -2.77779,  -2.861572
-#> max values  :    3.31757,   2.787718,   2.170835
+#> min values  :  -2.982762,  -3.168843,  -1.847672
+#> max values  :   2.914678,   2.049527,   2.379504
 ```
 
 ## 3. Production Sentinel-2 STAC Retrieval and Clay v1.5 Inference
@@ -160,6 +164,7 @@ v1.5 weights cached, fetching a cloud-screened UTM Sentinel-2 L2A chip
 and computing 1024-dimensional embeddings takes three calls:
 
 ``` r
+
 # 1. Load official Clay v1.5 encoder ("v1.5" fp32 or "v1.5-fp16" half precision)
 enc_v15 <- clay_load_encoder(weights = "v1.5")
 
@@ -187,6 +192,7 @@ operate directly on embedding matrices or `clay_embeddings` objects
 without requiring [torch](https://torch.mlverse.org/docs):
 
 ``` r
+
 set.seed(101)
 lon <- runif(80, -105, -97)
 lat <- runif(80, 17, 24)

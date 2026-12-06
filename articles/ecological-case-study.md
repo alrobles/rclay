@@ -38,6 +38,7 @@ species presence responds to NIR/SWIR canopy moisture structure, plus
 desert/salt-flat chips outside the training domain:
 
 ``` r
+
 library(rclay)
 
 set.seed(2026)
@@ -54,6 +55,7 @@ table(folds)
 ```
 
 ``` r
+
 cols <- c("#1b5e3a", "#2b7bba", "#d95f02", "#7570b3", "#e7298a")
 plot(
   lon_tr, lat_tr,
@@ -78,6 +80,7 @@ We construct `16 x 16` 6-band `landsat-c2l2-sr` chips (`red`, `green`,
 `metadata = "none"`:
 
 ``` r
+
 enc <- clay_synthetic_encoder()
 ls_spec <- clay_sensor_spec("landsat-c2l2-sr")
 
@@ -126,6 +129,7 @@ maps latent patch variation across space without collapsing to a single
 vector:
 
 ``` r
+
 # Build a 64x64 UTM SpatRaster with a sharp forest-to-dryland transition
 r_scene <- terra::rast(
   nrows = 64, ncols = 64, nlyr = 6,
@@ -162,6 +166,7 @@ L2-regularized logistic probe and
 [`clay_aoa()`](https://alrobles.github.io/rclay/reference/clay_aoa.md):
 
 ``` r
+
 X_tr <- as.matrix(emb_tr, pooling = "mean")
 
 # Score 22 in-domain + 8 out-of-distribution landscapes
@@ -193,8 +198,8 @@ print(aoa)
 #> <clay_aoa> Area of Applicability
 #> scored rows : 30
 #> inside AOA : 22 (73.3%)
-#> threshold : 0.623
-#> d_bar : 9.4589
+#> threshold : 0.6247
+#> d_bar : 8.984
 
 # Landscape cosine similarity to highest-suitability training reference site
 ref_site <- which.max(habitat_gradient)

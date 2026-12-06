@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/alrobles/rclay/blob/HEAD/inst/CITATION)
+[`inst/CITATION`](https://github.com/alrobles/rclay/blob/main/inst/CITATION)
 
 Robles-Fernandez A (2026). *rclay: Native Interface to the 'Clay'
 Earth-Observation Foundation Model*. R package version 0.1.0,

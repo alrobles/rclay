@@ -62,6 +62,7 @@ enc = embedder.clay_encoder.to(device)
 R · rclay (Zero Python)2 lines
 
 ``` r
+
 library(rclay)
 
 # Auto-detects "cuda", "mps", or "cpu" and verifies SHA-256
@@ -121,6 +122,7 @@ cx, cy = tr.transform(lon, lat)
 R · rclay + sf + terra8 lines
 
 ``` r
+
 # Single WGS84 coordinate -> 10-band UTM terra::SpatRaster (256 x 256)
 chip <- clay_fetch_chip(
   lon = -103.6583, lat = 19.2431,
@@ -185,6 +187,7 @@ with torch.no_grad():
 R · clay_embed() on SpatRaster or Array12 lines
 
 ``` r
+
 # Accepts a terra::SpatRaster, a list of SpatRasters, or a 3D/4D array
 emb <- clay_embed(
   chips,
@@ -241,6 +244,7 @@ s1_norm = (s1_db - s1_mean) / s1_std
 R · Built-in Band Subsetting, Custom Sensors & SAR15 lines
 
 ``` r
+
 # 1. Subset a 10-band Sentinel-2 SpatRaster to 4 bands automatically
 emb_rgb_nir <- clay_embed(
   chip, model = enc,
@@ -263,6 +267,7 @@ We can verify DOFA wavelength flexibility offline in milliseconds using
 [`clay_synthetic_encoder()`](https://alrobles.github.io/rclay/reference/clay_synthetic_encoder.md):
 
 ``` r
+
 library(rclay)
 
 mini <- clay_synthetic_encoder()
@@ -308,6 +313,7 @@ dst_tr = Affine(src_tr.a * 8, 0, src_tr.c, 0, src_tr.e * 8, src_tr.f)
 R · Aligned SpatRaster in One Call7 lines
 
 ``` r
+
 # Returns a 32x32 terra::SpatRaster inheriting input CRS and extent!
 patch_pcs <- clay_embed_patches(
   chip, model = enc,
@@ -371,6 +377,7 @@ aoa_mask = di_new <= thresh
 R · clay_spatial_folds() + glmnet + clay_aoa()15 lines
 
 ``` r
+
 # 1. Unit-sphere chord spatial folds (antimeridian & pole safe)
 folds <- clay_spatial_folds(pts$lon, pts$lat, k = 5L, seed = 42L)
 

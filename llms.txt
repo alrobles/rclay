@@ -35,6 +35,7 @@ Study](https://alrobles.github.io/rclay/articles/ecological-case-study.html).
 ## Installation
 
 ``` r
+
 # Install from GitHub
 remotes::install_github("alrobles/rclay")
 
@@ -45,6 +46,7 @@ torch::install_torch()
 ## Quick Start
 
 ``` r
+
 library(rclay)
 
 # 1. Inspect the 9 preconfigured optical and radar sensors (plus arbitrary DOFA subsets)
@@ -71,6 +73,7 @@ instantiates a compact `200 KB` encoder for testing, teaching, and CI
 pipelines without downloading the `1.16 GiB` checkpoint:
 
 ``` r
+
 library(rclay)
 
 mini <- clay_synthetic_encoder()
