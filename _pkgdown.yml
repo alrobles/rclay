@@ -1,0 +1,88 @@
+url: https://alrobles.github.io/rclay/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#1b5e3a"
+    code_font:
+      google: "JetBrains Mono"
+
+navbar:
+  structure:
+    left: [intro, articles, reference, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/rclay-quickstart.html
+    articles:
+      text: Guides & Python vs. R
+      menu:
+        - text: "Getting Started with rclay"
+          href: articles/rclay-quickstart.html
+        - text: "Python (claymodel) vs. R (rclay): Side-by-Side Practical Guide"
+          href: articles/python-to-r-comparison.html
+        - text: "Case Study: Spatial Suitability, Similarity & Area of Applicability"
+          href: articles/ecological-case-study.html
+
+reference:
+  - title: Package & Sensor Catalog
+    desc: Inspect preconfigured optical and radar platforms and DOFA wavelength specifications.
+    contents:
+      - rclay-package
+      - clay_sensors
+      - clay_sensor_spec
+
+  - title: Weights & Model Loading
+    desc: Download, verify (SHA-256), and instantiate pretrained or synthetic Clay v1.5 encoders.
+    contents:
+      - clay_load_encoder
+      - clay_weights_registry
+      - clay_weights_path
+      - clay_default_device
+      - clay_synthetic_encoder
+
+  - title: Geospatial Embedding Extraction
+    desc: Extract pooled chip embeddings and dense spatial patch rasters from terra::SpatRaster or arrays.
+    contents:
+      - clay_embed
+      - clay_embed_patches
+      - clay_prepare_tensor
+      - new_clay_embeddings
+      - print.clay_embeddings
+      - dim.clay_embeddings
+      - as.matrix.clay_embeddings
+      - as.data.frame.clay_embeddings
+
+  - title: STAC Satellite Imagery Retrieval
+    desc: Fetch cloud-screened UTM chips from Microsoft Planetary Computer via rstac and GDAL.
+    contents:
+      - clay_fetch_chip
+      - clay_fetch_chips
+      - clay_stac_asset_map
+      - clay_utm_epsg
+
+  - title: Spatial Similarity & Area of Applicability
+    desc: Unit-sphere spatial blocking, cosine similarity search, and Meyer & Pebesma (2021) AOA diagnostics.
+    contents:
+      - clay_cosine_similarity
+      - clay_aoa
+      - print.clay_aoa
+      - clay_spatial_folds
+      - clay_chord_coords
+
+  - title: Low-Level Clay v1.5 Torch Modules & Encodings
+    desc: Native LibTorch nn_module building blocks and positional/metadata encodings matching PyTorch Clay v1.5.
+    contents:
+      - clay_encoder_module
+      - clay_dynamic_embedding
+      - clay_waves_transformer
+      - clay_waves_encoder_layer
+      - clay_waves_self_attn
+      - clay_fc_block
+      - clay_transformer
+      - clay_attention
+      - clay_feedforward
+      - posemb_sincos_1d
+      - posemb_sincos_2d_with_gsd
+      - clay_encode_metadata

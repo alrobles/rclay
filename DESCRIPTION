@@ -1,0 +1,52 @@
+Package: rclay
+Type: Package
+Title: Native Interface to the 'Clay' Earth-Observation Foundation Model
+Version: 0.1.0
+Authors@R:
+  person(given = "Angel",
+         family = "Robles-Fernandez",
+         email = "a.l.robles.fernandez@gmail.com",
+         role = c("aut", "cre", "cph"))
+Description:
+  Native 'R' implementation of the 'Clay' v1.5 Earth-observation Vision
+  Transformer Masked Autoencoder ('ViT-MAE') with Dynamic One-For-All ('DOFA')
+  wavelength-conditioned patch embeddings (Xiong et al. 2024
+  <doi:10.48550/arXiv.2403.15356>), powered directly by 'C++' 'LibTorch' via
+  'torch' and 'safetensors' with zero 'Python' dependencies. Supports
+  multispectral and Synthetic Aperture Radar ('SAR') imagery across nine
+  preconfigured satellite sensors and arbitrary user-defined spectral bands,
+  seamless 'terra' raster and 'sf' vector integration, 'STAC' chip retrieval,
+  metadata-free embeddings that eliminate sun-synchronous 'UTC' longitude
+  leakage, cosine landscape similarity, and spatially calibrated Area of
+  Applicability ('AOA') diagnostics (Meyer and Pebesma 2021
+  <doi:10.1111/2041-210X.13650>).
+License: Apache License (>= 2.0)
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.2.0)
+Imports:
+    cli,
+    curl,
+    rlang,
+    safetensors,
+    stats,
+    terra,
+    tools,
+    torch,
+    yaml
+Suggests:
+    knitr,
+    rmarkdown,
+    rstac,
+    sf,
+    spelling,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://alrobles.github.io/rclay/,
+    https://github.com/alrobles/rclay,
+    https://huggingface.co/alrobles/clay-v1.5-safetensors
+BugReports: https://github.com/alrobles/rclay/issues
+RoxygenNote: 8.0.0

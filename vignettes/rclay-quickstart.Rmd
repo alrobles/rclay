@@ -1,0 +1,140 @@
+---
+title: "Getting Started with rclay: Python-Free Clay v1.5 Embeddings in R"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with rclay: Python-Free Clay v1.5 Embeddings in R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+has_torch <- requireNamespace("torch", quietly = TRUE) && torch::torch_is_installed()
+```
+
+## Overview
+
+`rclay` provides a native R interface to the **Clay v1.5** Earth-observation
+foundation model (`ViT-MAE` + Dynamic One-For-All `DOFA` wavelength
+hypernetwork). Because `rclay` links directly to C++ `LibTorch` via `{torch}`
+and loads weights from `{safetensors}`, inference runs natively on CPU, CUDA,
+or Apple Silicon MPS with **zero Python, `reticulate`, or Conda dependencies**.
+
+## 1. Exploring Preconfigured Sensors and DOFA Subsets
+
+`rclay` ships with official band wavelengths and normalization constants for
+nine optical and Synthetic Aperture Radar (`SAR`) platforms:
+
+```{r}
+library(rclay)
+
+clay_sensors()
+```
+
+Because Clay v1.5 synthesizes convolutional patch kernels dynamically from
+central wavelengths (`DOFA`), you can pass any subset or ordering of spectral
+bands without changing model checkpoints:
+
+```{r}
+clay_sensor_spec("sentinel-2-l2a", bands = c("blue", "green", "red", "nir"))
+```
+
+## 2. Extracting Pooled and Dense Patch Embeddings from `terra::SpatRaster`
+
+For fast, offline workflows and unit tests, `clay_synthetic_encoder()` creates
+a tiny, randomly initialized Clay encoder (`dim = 32, depth = 2`). In
+production, replace it with `clay_load_encoder("v1.5")` (which downloads and
+verifies the `SHA-256` checksum of the official Clay v1.5 `.safetensors`
+weights inside `tools::R_user_dir("rclay", which = "cache")`).
+
+```{r, eval = has_torch}
+enc <- clay_synthetic_encoder()
+
+# Create a synthetic 4-band (RGB + NIR) 32x32 SpatRaster
+set.seed(42)
+r <- terra::rast(
+  nrows = 32, ncols = 32, nlyr = 4,
+  xmin = 640000, xmax = 640320, ymin = 2128000, ymax = 2128320,
+  crs = "EPSG:32613",
+  vals = runif(32 * 32 * 4, min = 200, max = 3000)
+)
+names(r) <- c("blue", "green", "red", "nir")
+
+# Default metadata = "none" zeroes UTC time and lat/lon encodings,
+# preventing sun-synchronous orbital longitude leakage in ecological models
+emb <- clay_embed(
+  r,
+  model = enc,
+  sensor = "sentinel-2-l2a",
+  bands = c("blue", "green", "red", "nir"),
+  metadata = "none"
+)
+print(emb)
+dim(as.matrix(emb))
+```
+
+To map within-scene heterogeneity without spatial pooling, `clay_embed_patches()`
+returns a `terra::SpatRaster` at `8 x 8` pixel patch resolution (`(H/8) x (W/8)`),
+optionally projected onto its leading principal components:
+
+```{r, eval = has_torch}
+patch_pcs <- clay_embed_patches(
+  r,
+  model = enc,
+  sensor = "sentinel-2-l2a",
+  bands = c("blue", "green", "red", "nir"),
+  n_pcs = 3L
+)
+patch_pcs
+```
+
+## 3. Production Sentinel-2 STAC Retrieval and Clay v1.5 Inference
+
+When connected to the internet with `{rstac}` installed and Clay v1.5 weights
+cached, fetching a cloud-screened UTM Sentinel-2 L2A chip and computing
+1024-dimensional embeddings takes three calls:
+
+```{r, eval = FALSE}
+# 1. Load official Clay v1.5 encoder ("v1.5" fp32 or "v1.5-fp16" half precision)
+enc_v15 <- clay_load_encoder(weights = "v1.5")
+
+# 2. Fetch a 256x256 (2.56 x 2.56 km at 10 m) Sentinel-2 chip from Planetary Computer
+chip <- clay_fetch_chip(
+  lon = -103.6583, lat = 19.2431,
+  sensor = "sentinel-2-l2a",
+  datetime = "2024-01-01/2025-07-01",
+  chip_size = 256L
+)
+
+# 3. Extract 1024-D mean and CLS embeddings
+chip_emb <- clay_embed(chip, model = enc_v15, sensor = "sentinel-2-l2a", metadata = "none")
+```
+
+## 4. Spatially Calibrated Area of Applicability (AOA) and Cosine Similarity
+
+Downstream ecological and biogeographical models require explicit extrapolation
+diagnostics in embedding space. `clay_spatial_folds()`,
+`clay_cosine_similarity()`, and `clay_aoa()` operate directly on embedding
+matrices or `clay_embeddings` objects without requiring `{torch}`:
+
+```{r}
+set.seed(101)
+lon <- runif(80, -105, -97)
+lat <- runif(80, 17, 24)
+train_mat <- matrix(rnorm(80 * 16), nrow = 80, ncol = 16)
+new_mat <- rbind(
+  matrix(rnorm(10 * 16), nrow = 10, ncol = 16),       # in-distribution
+  matrix(rnorm(5 * 16, mean = 6), nrow = 5, ncol = 16) # out-of-distribution
+)
+
+folds <- clay_spatial_folds(lon, lat, k = 5L, seed = 42L)
+aoa <- clay_aoa(train_mat, new_emb = new_mat, folds = folds)
+print(aoa)
+
+# Cosine similarity of all training sites to site 1
+sim <- clay_cosine_similarity(train_mat, query_idx = 1L)
+summary(sim)
+```

@@ -1,0 +1,12 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "rclay: Native Interface to the 'Clay' Earth-Observation Foundation Model",
+  author  = person(
+    given  = "Angel",
+    family = "Robles-Fernandez",
+    email  = "a.l.robles.fernandez@gmail.com"
+  ),
+  year    = "2026",
+  note    = "R package version 0.1.0",
+  url     = "https://github.com/alrobles/rclay"
+)
