@@ -1,0 +1,72 @@
+/* Side-by-side Python vs. R comparison layout for rclay pkgdown articles */
+.py-r-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  margin: 1.25rem 0 1.75rem 0;
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  .py-r-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lang-card {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--bs-body-bg, #ffffff);
+}
+
+.lang-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.lang-header-py {
+  background-color: rgba(53, 114, 165, 0.10);
+  color: #23527c;
+}
+
+.lang-header-r {
+  background-color: rgba(27, 94, 58, 0.11);
+  color: #164f31;
+}
+
+[data-bs-theme="dark"] .lang-header-py {
+  background-color: rgba(88, 155, 214, 0.18);
+  color: #9ecbff;
+}
+
+[data-bs-theme="dark"] .lang-header-r {
+  background-color: rgba(63, 185, 113, 0.18);
+  color: #8ee5b0;
+}
+
+.lang-card div.sourceCode,
+.lang-card pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.lang-card pre code {
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.parity-callout {
+  border-left: 4px solid #1b5e3a;
+  background-color: rgba(27, 94, 58, 0.06);
+  padding: 0.85rem 1.1rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  margin: 1.25rem 0;
+}
